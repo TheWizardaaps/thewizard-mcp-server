@@ -4,6 +4,7 @@
 [![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18.0-339933.svg)](https://nodejs.org)
 [![MCP 2025-03-26](https://img.shields.io/badge/MCP-2024--11--05%20%7C%202025--03--26-8B5CF6.svg)](https://modelcontextprotocol.io)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-06B6D4.svg)](./package.json)
+[![Glama MCP Server](https://glama.ai/mcp/servers/TheWizardaaps/thewizard-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/TheWizardaaps/thewizard-mcp-server)
 
 Official **zero-dependency Model Context Protocol (MCP) server** from **[TheWizard Studio](https://thewizardapps.com)**.
 
@@ -26,7 +27,7 @@ No API keys, accounts, or heavy dependencies required. Runs locally over `stdio`
   "mcpServers": {
     "thewizard": {
       "command": "npx",
-      "args": ["-y", "@thewizardapps/mcp-server"]
+      "args": ["-y", "github:TheWizardaaps/thewizard-mcp-server"]
     }
   }
 }
@@ -39,7 +40,7 @@ No API keys, accounts, or heavy dependencies required. Runs locally over `stdio`
   "mcpServers": {
     "thewizard": {
       "command": "npx",
-      "args": ["-y", "@thewizardapps/mcp-server"]
+      "args": ["-y", "github:TheWizardaaps/thewizard-mcp-server"]
     }
   }
 }
@@ -48,7 +49,7 @@ No API keys, accounts, or heavy dependencies required. Runs locally over `stdio`
 ### Local Clone Execution
 
 ```bash
-git clone https://github.com/thewizardapps/thewizard-mcp-server.git
+git clone https://github.com/TheWizardaaps/thewizard-mcp-server.git
 cd thewizard-mcp-server
 node ./test-mcp.mjs
 node ./bin/thewizard-mcp.mjs --help

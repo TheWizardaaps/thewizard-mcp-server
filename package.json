@@ -11,10 +11,10 @@
   "homepage": "https://thewizardapps.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thewizardapps/thewizard-mcp-server.git"
+    "url": "git+https://github.com/TheWizardaaps/thewizard-mcp-server.git"
   },
   "bugs": {
-    "url": "https://github.com/thewizardapps/thewizard-mcp-server/issues",
+    "url": "https://github.com/TheWizardaaps/thewizard-mcp-server/issues",
     "email": "info@thewizardapps.com"
   },
   "type": "module",
