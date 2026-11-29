@@ -1,0 +1,18 @@
+# Smithery.ai MCP Server Configuration
+# https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  commandFunction:
+    |-
+    (config) => ({
+      command: 'node',
+      args: ['bin/thewizard-mcp.mjs'],
+      env: {}
+    })
+  exampleConfig: {}
+build:
+  dockerfile: null

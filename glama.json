@@ -1,0 +1,16 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "thewizardapps"
+  ],
+  "name": "@thewizardapps/mcp-server",
+  "description": "Zero-dependency MCP server for optical 35mm/85mm AI portrait prompts, 4-slot cinema AI video prompt engineering, Android AMOLED/OLED safe-zone specs, and privacy-first Android/browser utilities.",
+  "homepage": "https://thewizardapps.com",
+  "license": "MIT",
+  "categories": [
+    "developer-tools",
+    "media-creation",
+    "mobile",
+    "productivity"
+  ]
+}

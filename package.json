@@ -1,0 +1,66 @@
+{
+  "name": "@thewizardapps/mcp-server",
+  "version": "1.0.0",
+  "description": "Zero-dependency Model Context Protocol (MCP) server for optical AI portrait & cinema video prompt engineering, Android AMOLED display specs, and privacy-first Android/web utilities by TheWizard Studio.",
+  "license": "MIT",
+  "author": {
+    "name": "TheWizard Studio",
+    "email": "info@thewizardapps.com",
+    "url": "https://thewizardapps.com"
+  },
+  "homepage": "https://thewizardapps.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thewizardapps/thewizard-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/thewizardapps/thewizard-mcp-server/issues",
+    "email": "info@thewizardapps.com"
+  },
+  "type": "module",
+  "main": "./src/server.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/server.mjs"
+    },
+    "./data": {
+      "import": "./src/data.mjs"
+    }
+  },
+  "bin": {
+    "thewizard-mcp": "./bin/thewizard-mcp.mjs",
+    "thewizard-mcp-server": "./bin/thewizard-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "index.d.ts",
+    "README.md",
+    "LICENSE",
+    "smithery.yaml",
+    "glama.json"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node ./bin/thewizard-mcp.mjs",
+    "test": "node ./test-mcp.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ai-prompts",
+    "prompt-engineering",
+    "android",
+    "amoled",
+    "oled",
+    "wallpaper",
+    "photofix",
+    "vibeai",
+    "thewizard"
+  ]
+}
