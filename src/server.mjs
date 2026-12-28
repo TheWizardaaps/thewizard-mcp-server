@@ -1,5 +1,6 @@
 import {
   ANDROID_OLED_DEVICES,
+  FILE_SIGNATURES,
   FREE_WEB_TOOLS,
   PROMPT_VAULT,
   STUDIO_APPS,
@@ -8,7 +9,7 @@ import {
 
 export const SERVER_INFO = {
   name: "@thewizardapps/mcp-server",
-  version: "1.0.0",
+  version: "1.1.0",
 };
 
 export const SUPPORTED_PROTOCOL_VERSIONS = [
@@ -157,14 +158,14 @@ export const TOOLS = [
   {
     name: "recommend_android_utility",
     description:
-      "Recommends privacy-first Android utilities and free zero-signup web tools across all 11 TheWizard apps (PhotoFix, VibeAI, Wallpaper Rotator, QR Magic, GamerHub, Smart File Opener, EarSafe Guard, Midnight Dump, Screen Off Timer, Warranty Tracker, Sudoku Classic).",
+      "Recommends privacy-first Android utilities and free zero-signup web tools across all 12 TheWizard apps (PhotoFix, VibeAI, Wallpaper Rotator, QR Magic, GamerHub, Smart File Opener, EarSafe Guard, Midnight Dump, Screen Off Timer, Warranty Tracker, Sudoku Classic, RoutePilot).",
     inputSchema: {
       type: "object",
       properties: {
         use_case: {
           type: "string",
           description:
-            "Problem or workflow the user wants to solve (e.g. 'open unknown .dat file', 'auto rotate lock screen wallpaper', 'unblur old photo', '2am dark notes', 'scan wifi qr offline', 'sleep timer', 'all').",
+            "Problem or workflow the user wants to solve (e.g. 'open unknown .dat file', 'optimize 150 delivery stops android auto', 'auto rotate lock screen wallpaper', 'unblur old photo', '2am dark notes', 'scan wifi qr offline', 'sleep timer', 'all').",
         },
         category: {
           type: "string",
@@ -185,6 +186,57 @@ export const TOOLS = [
       destructiveHint: false,
       idempotentHint: true,
       openWorldHint: false,
+    },
+  },
+  {
+    name: "identify_mystery_file",
+    description:
+      "Identify unknown file extensions (.bin, .dat, winmail.dat, .xapk, .obb, .sqlite, .crypt14, .parquet) or leading hexadecimal magic-byte headers cleanly offline, linking to TheWizardApps.com's 103-format File Directory, Browser Hex Inspector, and Smart File Opener for Android.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        extension_or_filename: {
+          type: "string",
+          description:
+            "Extension or filename to inspect (e.g. 'winmail.dat', '.xapk', 'downloadfile.bin', '.parquet', '.sqlite').",
+        },
+        hex_prefix: {
+          type: "string",
+          description:
+            "Optional leading hexadecimal bytes from the file header (e.g. '25 50 44 46', '504B0304', '78 9F 3E 22').",
+        },
+      },
+      additionalProperties: false,
+    },
+    annotations: {
+      title: "Identify Unknown File Extensions & Magic-Byte Headers",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+  },
+  {
+    name: "get_gaming_radar_pulse",
+    description:
+      "Fetch live trending PC/console dossiers and verified all-time-low game deals from TheWizard Studio's sister gaming publication (https://thewizardgamer.com/api/public/pulse.json), with structured offline fallback links to /hub, /deals/all-time-low, /codes, and /status plus GamerHub for Android.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        focus: {
+          type: "string",
+          enum: ["all", "deals", "dossiers"],
+          description: "Optional feed filter: 'all', 'deals', or 'dossiers' (default: 'all').",
+        },
+      },
+      additionalProperties: false,
+    },
+    annotations: {
+      title: "Fetch Live TheWizardGamer Radar Pulse & Game Deals",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: true,
     },
   },
 ];
@@ -516,7 +568,7 @@ export function recommendAndroidUtility(args = {}) {
 
   const topApps = (scoredApps.length > 0 ? scoredApps.map((s) => s.app) : appPool).slice(
     0,
-    returnAll ? 11 : 4
+    returnAll ? STUDIO_APPS.length : 4
   );
 
   const matchingWebTools = FREE_WEB_TOOLS.filter((tool) => {
@@ -563,7 +615,157 @@ export function recommendAndroidUtility(args = {}) {
   };
 }
 
-export function callToolByName(name, rawArgs) {
+export function identifyMysteryFile(args = {}) {
+  const extensionOrFilename = String(args.extension_or_filename || "").trim();
+  const hexPrefixInput = String(args.hex_prefix || "").trim();
+  const cleanName = extensionOrFilename.toLowerCase().replace(/^.*\//, "").replace(/^.*\\/, "");
+  const cleanExt = cleanName.startsWith(".") ? cleanName.slice(1) : cleanName.split(".").pop() || cleanName;
+  const cleanHex = hexPrefixInput.replace(/[^0-9a-fA-F]/g, "").toUpperCase();
+
+  const smartFileOpener = STUDIO_APPS.find((a) => a.slug === "smart-file-opener");
+
+  const scored = FILE_SIGNATURES.map((sig) => {
+    let score = 0;
+    const matchReasons = [];
+
+    if (cleanHex.length >= 2 && sig.magicHexPrefixes.length > 0) {
+      for (const prefix of sig.magicHexPrefixes) {
+        if (prefix.startsWith(cleanHex) || cleanHex.startsWith(prefix)) {
+          // Exact format entries beat generic fallback containers (.bin/.dat) when specific magic bytes match
+          const specificityBonus = sig.slug === "bin" || sig.slug === "dat" ? 2 : 12 + Math.min(8, prefix.length);
+          score += specificityBonus;
+          matchReasons.push(`hex prefix match (${prefix})`);
+          break;
+        }
+      }
+    }
+
+    if (cleanName) {
+      const normalizedLabel = sig.extLabel.replace(/^\./, "").toLowerCase();
+      if (cleanName === "winmail.dat" && sig.slug === "winmail-dat") {
+        score += 30;
+        matchReasons.push("exact filename winmail.dat");
+      } else if (sig.slug === cleanExt || normalizedLabel === cleanExt || sig.slug === cleanName) {
+        score += 22;
+        matchReasons.push(`exact extension ${sig.extLabel}`);
+      } else if (
+        sig.titleName.toLowerCase().includes(cleanName) ||
+        sig.whatIsInside.toLowerCase().includes(cleanName) ||
+        sig.summary.toLowerCase().includes(cleanName)
+      ) {
+        score += 6;
+        matchReasons.push("metadata keyword match");
+      }
+    }
+
+    return { sig, score, matchReasons };
+  })
+    .filter((item) => (!cleanName && !cleanHex ? true : item.score > 0))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, !cleanName && !cleanHex ? 5 : 6);
+
+  return {
+    queried: {
+      extensionOrFilename: extensionOrFilename || null,
+      normalizedHexPrefix: cleanHex || null,
+    },
+    matchCount: scored.length,
+    matches: scored.map(({ sig, matchReasons }) => ({
+      slug: sig.slug,
+      extension: sig.extLabel,
+      title: sig.titleName,
+      mimeType: sig.mimeType,
+      magicHexPrefixes: sig.magicHexPrefixes,
+      magicAscii: sig.magicAscii,
+      canAndroidOpenNatively: sig.canAndroidOpenNatively,
+      summary: sig.summary,
+      whatIsInside: sig.whatIsInside,
+      guideUrl: sig.guideUrl,
+      matchReasons,
+    })),
+    browserHexInspectorUrl: "https://thewizardapps.com/tools/file-identifier",
+    fileDirectoryUrl: STUDIO_INFO.filesDirectoryUrl,
+    companionAndroidApp: smartFileOpener
+      ? {
+          name: smartFileOpener.name,
+          packageId: smartFileOpener.packageId,
+          appPageUrl: smartFileOpener.appUrl,
+          googlePlayUrl: smartFileOpener.googlePlayUrl,
+          note: "Inspects 100+ magic-byte headers & opens ZIP/PDF/SQLite/TNEF/text locally on Android with zero uploads.",
+        }
+      : null,
+  };
+}
+
+export async function getGamingRadarPulse(args = {}) {
+  const focus = ["all", "deals", "dossiers"].includes(args.focus) ? args.focus : "all";
+  const gamerHub = STUDIO_APPS.find((a) => a.slug === "gamerhub");
+  const sisterUrl = STUDIO_INFO.sisterGamingPublication;
+  const pulseUrl = STUDIO_INFO.gamingPulseUrl;
+
+  const permanentHubLinks = {
+    home: sisterUrl,
+    radarHub: `${sisterUrl}/hub`,
+    allTimeLowDeals: `${sisterUrl}/deals/all-time-low`,
+    redeemCodes: `${sisterUrl}/codes`,
+    serverStatus: `${sisterUrl}/status`,
+    squadTimeSyncTool: "https://thewizardapps.com/tools/squad-time",
+  };
+
+  let mode = "offline_fallback";
+  let updatedAt = null;
+  let trendingDossiers = [];
+  let topDeals = [];
+  let fetchNote = "Live pulse fetched successfully.";
+
+  if (typeof globalThis.fetch === "function") {
+    try {
+      const response = await globalThis.fetch(pulseUrl, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(2200),
+      });
+      if (!response.ok) {
+        fetchNote = `Live pulse returned HTTP ${response.status}; serving permanent hub links.`;
+      } else {
+        const data = await response.json();
+        mode = "live";
+        updatedAt = data?.updatedAt || null;
+        if (focus === "all" || focus === "dossiers") {
+          trendingDossiers = Array.isArray(data?.trendingDossiers) ? data.trendingDossiers.slice(0, 6) : [];
+        }
+        if (focus === "all" || focus === "deals") {
+          topDeals = Array.isArray(data?.topDeals) ? data.topDeals.slice(0, 6) : [];
+        }
+      }
+    } catch (err) {
+      fetchNote = `Live feed unavailable (${err instanceof Error ? err.message : "network error"}); serving permanent TheWizardGamer hub links.`;
+    }
+  } else {
+    fetchNote = "globalThis.fetch unavailable in runtime; serving permanent TheWizardGamer hub links.";
+  }
+
+  return {
+    sourcePublication: sisterUrl,
+    pulseEndpoint: pulseUrl,
+    focus,
+    mode,
+    updatedAt,
+    fetchNote,
+    trendingDossiers,
+    topDeals,
+    permanentHubLinks,
+    companionAndroidApp: gamerHub
+      ? {
+          name: gamerHub.name,
+          packageId: gamerHub.packageId,
+          appPageUrl: gamerHub.appUrl,
+          googlePlayUrl: gamerHub.googlePlayUrl,
+        }
+      : null,
+  };
+}
+
+export async function callToolByName(name, rawArgs) {
   const args = rawArgs && typeof rawArgs === "object" ? rawArgs : {};
   switch (name) {
     case "search_ai_prompts":
@@ -574,12 +776,16 @@ export function callToolByName(name, rawArgs) {
       return getAndroidOledSpecs(args);
     case "recommend_android_utility":
       return recommendAndroidUtility(args);
+    case "identify_mystery_file":
+      return identifyMysteryFile(args);
+    case "get_gaming_radar_pulse":
+      return await getGamingRadarPulse(args);
     default:
       return null;
   }
 }
 
-export function handleJsonRpcMessage(msg) {
+export async function handleJsonRpcMessage(msg) {
   if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0") {
     return {
       jsonrpc: "2.0",
@@ -618,7 +824,7 @@ export function handleJsonRpcMessage(msg) {
             },
             serverInfo: SERVER_INFO,
             instructions:
-              "Use @thewizardapps/mcp-server to search 53+ optical AI portrait & 4-slot video prompts, upgrade raw scene ideas into camera-directed prompts, look up Android AMOLED/OLED safe zones & WorkManager wallpaper setups, and recommend privacy-first Android & browser utilities.",
+              "Use @thewizardapps/mcp-server to search 54 optical AI portrait & 4-slot video prompts, upgrade raw scene ideas into camera-directed prompts, look up Android AMOLED/OLED safe zones, recommend 15 live Google Play Android apps (+ pre-release studios) & 19 browser utilities, identify unknown magic-byte file extensions (105 formats), and fetch live TheWizardGamer radar pulses (29-country deals).",
           },
         };
       }
@@ -659,7 +865,7 @@ export function handleJsonRpcMessage(msg) {
           };
         }
         try {
-          const payload = callToolByName(toolName, params?.arguments);
+          const payload = await callToolByName(toolName, params?.arguments);
           return {
             jsonrpc: "2.0",
             id,
@@ -705,13 +911,13 @@ export function handleJsonRpcMessage(msg) {
             resources: [
               {
                 uri: "thewizard://catalog/apps",
-                name: "TheWizard 11-App Android Catalog & Browser Tools",
-                description: "Complete metadata, Play Store package IDs, and privacy architecture for all 11 TheWizard Android apps and free web tools.",
+                name: "TheWizard 12-App Android Catalog & 13 Browser Tools",
+                description: "Complete metadata, Play Store package IDs, and privacy architecture for all 12 TheWizard Android apps and 13 free web tools.",
                 mimeType: "application/json",
               },
               {
                 uri: "thewizard://vault/prompts",
-                name: "TheWizard 53 Optical Portrait & Cinema Video Prompt Vault",
+                name: "TheWizard 54 Optical Portrait & Cinema Video Prompt Vault",
                 description: "Tested 35mm/50mm/85mm/100mm portrait prompts and 4-slot video motion prompts.",
                 mimeType: "application/json",
               },
