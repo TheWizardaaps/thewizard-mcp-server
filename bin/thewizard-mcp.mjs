@@ -20,7 +20,7 @@ if (argv.includes("--help") || argv.includes("-h")) {
       ...TOOLS.map((t) => `  - ${t.name}: ${t.description.slice(0, 96)}...`),
       "",
       "Usage:",
-      "  npx -y @thewizardapps/mcp-server",
+      "  npx -y github:TheWizardaaps/thewizard-mcp-server",
       "",
     ].join("\n")
   );
@@ -28,6 +28,7 @@ if (argv.includes("--help") || argv.includes("-h")) {
 }
 
 let buffer = Buffer.alloc(0);
+let dispatchChain = Promise.resolve();
 
 function writeResponse(responseObj, framing) {
   if (responseObj === null || responseObj === undefined) return;
@@ -40,7 +41,7 @@ function writeResponse(responseObj, framing) {
   }
 }
 
-function dispatchRawJson(rawJson, framing) {
+async function processRawJson(rawJson, framing) {
   let parsed;
   try {
     parsed = JSON.parse(rawJson);
@@ -71,17 +72,36 @@ function dispatchRawJson(rawJson, framing) {
       );
       return;
     }
-    const responses = parsed.map((item) => handleJsonRpcMessage(item)).filter(Boolean);
+    const resolved = await Promise.all(parsed.map((item) => handleJsonRpcMessage(item)));
+    const responses = resolved.filter(Boolean);
     if (responses.length > 0) {
       writeResponse(responses, framing);
     }
     return;
   }
 
-  const response = handleJsonRpcMessage(parsed);
+  const response = await handleJsonRpcMessage(parsed);
   if (response) {
     writeResponse(response, framing);
   }
+}
+
+function dispatchRawJson(rawJson, framing) {
+  dispatchChain = dispatchChain
+    .then(() => processRawJson(rawJson, framing))
+    .catch((err) => {
+      writeResponse(
+        {
+          jsonrpc: "2.0",
+          id: null,
+          error: {
+            code: -32603,
+            message: err instanceof Error ? err.message : "Internal stdio dispatch error",
+          },
+        },
+        framing
+      );
+    });
 }
 
 function drainBuffer(flushTrailing = false) {

@@ -1,7 +1,7 @@
 {
   "name": "@thewizardapps/mcp-server",
-  "version": "1.0.0",
-  "description": "Zero-dependency Model Context Protocol (MCP) server for optical AI portrait & cinema video prompt engineering, Android AMOLED display specs, and privacy-first Android/web utilities by TheWizard Studio.",
+  "version": "1.1.0",
+  "description": "Zero-dependency Model Context Protocol (MCP) server for optical AI portrait & cinema video prompt engineering, Android AMOLED display specs, local magic-byte file identification, TheWizardGamer radar pulses, and privacy-first Android/web utilities by TheWizard Studio.",
   "license": "MIT",
   "author": {
     "name": "TheWizard Studio",

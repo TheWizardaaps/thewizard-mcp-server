@@ -47,7 +47,7 @@ export const TOOLS = [
   {
     name: "search_ai_prompts",
     description:
-      "Search 53+ battle-tested optical AI portrait prompts (35mm/50mm/85mm/100mm camera physics that eliminate plastic AI skin) and 4-slot cinema AI video prompts by keyword, media category ('image' | 'video'), or lighting mood. Returns copy-ready prompts plus PhotoFix & VibeAI links.",
+      "Search 54 battle-tested optical AI portrait prompts (35mm/50mm/85mm/100mm camera physics that eliminate plastic AI skin) and 4-slot cinema AI video prompts by keyword, media category ('image' | 'video'), or lighting mood. Returns copy-ready prompts plus PhotoFix & VibeAI links.",
     inputSchema: {
       type: "object",
       properties: {
@@ -158,7 +158,7 @@ export const TOOLS = [
   {
     name: "recommend_android_utility",
     description:
-      "Recommends privacy-first Android utilities and free zero-signup web tools across all 12 TheWizard apps (PhotoFix, VibeAI, Wallpaper Rotator, QR Magic, GamerHub, Smart File Opener, EarSafe Guard, Midnight Dump, Screen Off Timer, Warranty Tracker, Sudoku Classic, RoutePilot).",
+      "Recommends privacy-first Android utilities and free zero-signup web tools across all 15 live Google Play TheWizard apps (PhotoFix, VibeAI, Wallpaper Rotator, QR Magic, GamerHub, Smart File Opener, EarSafe Guard, Midnight Dump, Screen Off Timer, Warranty Tracker, Sudoku Classic, RoutePilot, SimplyPlay, Clack!, Dirty Hands) and 19 client-side browser tools.",
     inputSchema: {
       type: "object",
       properties: {
@@ -191,7 +191,7 @@ export const TOOLS = [
   {
     name: "identify_mystery_file",
     description:
-      "Identify unknown file extensions (.bin, .dat, winmail.dat, .xapk, .obb, .sqlite, .crypt14, .parquet) or leading hexadecimal magic-byte headers cleanly offline, linking to TheWizardApps.com's 103-format File Directory, Browser Hex Inspector, and Smart File Opener for Android.",
+      "Identify unknown file extensions (.bin, .dat, winmail.dat, .xapk, .obb, .sqlite, .crypt14, .parquet) or leading hexadecimal magic-byte headers cleanly offline, linking to TheWizardApps.com's 105-format File Directory, Browser Hex Inspector, and Smart File Opener for Android.",
     inputSchema: {
       type: "object",
       properties: {
@@ -911,8 +911,8 @@ export async function handleJsonRpcMessage(msg) {
             resources: [
               {
                 uri: "thewizard://catalog/apps",
-                name: "TheWizard 12-App Android Catalog & 13 Browser Tools",
-                description: "Complete metadata, Play Store package IDs, and privacy architecture for all 12 TheWizard Android apps and 13 free web tools.",
+                name: "TheWizard 15-App Android Catalog & 19 Browser Tools",
+                description: "Complete metadata, Play Store package IDs, and privacy architecture for all 15 live Google Play TheWizard Android apps and 19 free browser tools.",
                 mimeType: "application/json",
               },
               {

@@ -1,7 +1,7 @@
 /**
  * Curated datasets for @thewizardapps/mcp-server v1.1.0
  * - 54 tested optical portrait & 4-slot cinema video prompts
- * - 12 privacy-first Android apps + 13 zero-signup browser tools
+ * - 15 privacy-first live Google Play Android apps + 19 zero-signup browser tools
  * - 26+ Android AMOLED/LTPO OLED display specifications + 26 file signature records
  * - Live sister gaming publication radar bridge (thewizardgamer.com)
  */
@@ -139,6 +139,60 @@ export const FREE_WEB_TOOLS = [
     summary:
       "Plan multi-timezone gaming sessions, generate shareable URLs, copy Discord <t:UNIX> tags, and export 1200x630 schedule cards.",
   },
+  {
+    slug: "barcode-generator",
+    name: "Offline 1D Barcode Generator (EAN-13, UPC-A, Code 128) & Loyalty Pass Maker",
+    url: "https://thewizardapps.com/tools/barcode-generator",
+    companionAppSlug: "qr-magic",
+    keywords: ["barcode", "ean-13", "upc-a", "ean-8", "itf-14", "code 128", "code 39", "gs1", "mod-10", "loyalty card"],
+    summary:
+      "Generate crisp vector SVG and 300+ DPI PNG barcodes for EAN-13, UPC-A, EAN-8, ITF-14, Code 128, and Code 39 offline in browser memory with auto GS1 Mod-10 check digits and loyalty wallet cards.",
+  },
+  {
+    slug: "m3u-validator",
+    name: "Free M3U & M3U8 Playlist Checker & Cleaner",
+    url: "https://thewizardapps.com/tools/m3u-validator",
+    companionAppSlug: "simplyplay",
+    keywords: ["m3u", "m3u8", "iptv", "playlist validator", "tv guide", "xmltv", "tvg-id", "duplicates", "extm3u"],
+    summary:
+      "Check any .m3u or .m3u8 TV playlist privately in browser memory to count channels, inspect group-title folders, verify XMLTV tvg-id coverage, and download a deduplicated playlist.",
+  },
+  {
+    slug: "m3u-editor",
+    name: "Free M3U & M3U8 Playlist Cleaner, Group Slimmer & Editor",
+    url: "https://thewizardapps.com/tools/m3u-editor",
+    companionAppSlug: "simplyplay",
+    keywords: ["m3u editor", "m3u cleaner", "m3u8", "iptv", "group slimmer", "remove duplicates", "rename groups", "android tv"],
+    summary:
+      "Shrink oversized M3U playlists locally in browser memory by unchecking unused country groups, renaming folders inline, removing duplicates, and downloading a slim .m3u file.",
+  },
+  {
+    slug: "xmltv-epg-viewer",
+    name: "Free XMLTV TV-Guide Checker, Schedule Preview & Timezone Tester",
+    url: "https://thewizardapps.com/tools/xmltv-epg-viewer",
+    companionAppSlug: "simplyplay",
+    keywords: ["xmltv", "epg", "tv guide", "xml.gz", "timezone offset", "tvg-id", "iptv", "schedule"],
+    summary:
+      "Inspect XMLTV .xml and .xml.gz TV guides locally in browser RAM, test -12h to +14h timezone shifts, and cross-check M3U tvg-id match percentage.",
+  },
+  {
+    slug: "xtream-to-m3u",
+    name: "Free Xtream Codes to M3U & XMLTV Converter (Bi-Directional)",
+    url: "https://thewizardapps.com/tools/xtream-to-m3u",
+    companionAppSlug: "simplyplay",
+    keywords: ["xtream", "xtream codes", "m3u", "xmltv", "get.php", "player_api.php", "iptv converter", "qr sync"],
+    summary:
+      "Convert Xtream Codes logins into M3U Plus and XMLTV URLs—or reverse-parse existing get.php and /live/ stream links—100% locally in browser memory with password masking and TV QR sync.",
+  },
+  {
+    slug: "daily-trickshot",
+    name: "Clack! Daily Trickshot — Free 1-Shot Velvet Cushion Ricochet Puzzle",
+    url: "https://thewizardapps.com/tools/daily-trickshot",
+    companionAppSlug: "clack",
+    keywords: ["clack", "trickshot", "ricochet", "jewel puzzle", "cushion bank", "slingshot", "daily puzzle", "120hz"],
+    summary:
+      "Play today's seeded 3-stage jewel ricochet challenge directly in your browser with multi-bounce cushion aim previews, Newton's Cradle super shots, and shareable 3-star par badges.",
+  },
 ];
 
 export const STUDIO_APPS = [
@@ -234,7 +288,7 @@ export const STUDIO_APPS = [
     offlineCapable: true,
     privacyArchitecture: "100% on-device QR/barcode decoding, offline custom code generation, and local loyalty pass wallet.",
     tagline:
-      "Ultra-fast offline QR & barcode scanner, custom code generator, and digital loyalty card wallet with zero bloat.",
+      "Ultra-fast offline QR & barcode scanner, custom code generator, and digital loyalty card wallet (ad-light, zero popup bloat).",
     summary:
       "Scan Wi-Fi, URLs, screenshots, and product barcodes (QR, EAN, UPC, Code 128, Data Matrix, Aztec, PDF417) in milliseconds, generate custom QR codes offline, and store gym/supermarket loyalty passes.",
     keywords: [
@@ -385,19 +439,19 @@ export const STUDIO_APPS = [
   },
   {
     slug: "sudoku-classic",
-    name: "Sudoku Classic",
+    name: "Sudoku Classic v2.0",
     shortName: "Sudoku Classic",
     packageId: "com.thewizard.sudoku",
     tier: "catalog",
     categoryKey: "gaming",
     categoryLabel: "Puzzle & Daily Brain Workout",
-    priceLabel: "Free on Google Play",
+    priceLabel: "Free on Google Play (optional 1-time Remove Ads Pro)",
     offlineCapable: true,
-    privacyArchitecture: "100% offline puzzle engine with clean Material Design and eye-friendly dark theme.",
+    privacyArchitecture: "100% offline puzzle engine with clean Material Design, OLED Midnight & Artisan Wood themes, and 15 languages.",
     tagline:
-      "Crisp, distraction-free classic Sudoku with four balanced difficulty tiers, smart hints, auto pencil notes, and dark mode.",
+      "Crisp, distraction-free Sudoku Classic v2.0 with step-by-step Teaching Hints, four balanced difficulty tiers, auto pencil notes, and optional 1-time Remove Ads Pro.",
     summary:
-      "Single-solution true-logic Sudoku across Easy, Medium, Hard, and Expert boards with auto-updating candidate pencil marks, unlimited undo, daily challenges, and full offline play on flights or commutes.",
+      "Single-solution true-logic Sudoku Classic v2.0 across Easy, Medium, Hard, and Expert boards with Teaching Hints, auto-updating candidate pencil marks, unlimited undo, #000000 OLED Midnight theme, daily challenges, and optional 1-time Remove Ads Pro.",
     keywords: [
       "sudoku", "puzzle", "logic game", "offline game", "brain workout", "number puzzle",
       "flight game", "commute game", "daily sudoku",
@@ -429,6 +483,80 @@ export const STUDIO_APPS = [
     appUrl: "https://thewizardapps.com/apps/routepilot",
     googlePlayUrl: "https://play.google.com/store/apps/details?id=com.thewizard.routepilot",
     companionWebTools: ["https://thewizardapps.com/tools/route-planner"],
+  },
+  {
+    slug: "simplyplay",
+    name: "SimplyPlay: IPTV & M3U Player",
+    shortName: "SimplyPlay",
+    packageId: "com.thewizard.simplyplay.iptv",
+    tier: "core",
+    categoryKey: "utilities",
+    categoryLabel: "IPTV & M3U Media Player",
+    priceLabel: "100% Free & Ad-Free",
+    offlineCapable: true,
+    privacyArchitecture: "100% local user-provided M3U/Xtream playlists with zero ads, zero telemetry tracking, and 22 offline languages (Fire TV Downloader code 5043078, GitHub APK v1.2.0).",
+    tagline:
+      "100% free & ad-free M3U, M3U8 & Xtream IPTV player for Android phones and Android TV with 10-second QR pairing and 30-min live rewind.",
+    summary:
+      "Clean, ad-free M3U/Xtream media player for mobile and TV featuring Now & Next XMLTV TV Guide, custom Favorite Lists, 30-minute live rewind, 10-second Phone-to-TV QR setup, and 22 languages.",
+    keywords: [
+      "iptv", "m3u", "m3u8", "xtream", "xmltv", "epg", "android tv", "fire tv",
+      "live tv player", "playlist player", "ad-free", "simplyplay", "5043078",
+    ],
+    appUrl: "https://thewizardapps.com/apps/simplyplay",
+    googlePlayUrl: "https://play.google.com/store/apps/details?id=com.thewizard.simplyplay.iptv",
+    companionWebTools: [
+      "https://thewizardapps.com/tools/m3u-validator",
+      "https://thewizardapps.com/tools/m3u-editor",
+      "https://thewizardapps.com/tools/xmltv-epg-viewer",
+      "https://thewizardapps.com/tools/xtream-to-m3u",
+    ],
+  },
+  {
+    slug: "clack",
+    name: "Clack!: Jewel Ricochet Puzzle",
+    shortName: "Clack!",
+    packageId: "com.thewizard.game.clack",
+    tier: "core",
+    categoryKey: "gaming",
+    categoryLabel: "120Hz Physics Ricochet Arcade Puzzle",
+    priceLabel: "Free on Google Play",
+    offlineCapable: true,
+    privacyArchitecture: "Offline-friendly 120Hz physics arcade game with zero stamina bars and crisp tactile haptics.",
+    tagline:
+      "120Hz jewel ricochet arcade puzzle (v1.2.6) with 100 handcrafted stages across 10 Royal Worlds, cushion bank shots, and Newton's Cradle chain combos.",
+    summary:
+      "Precision slingshot jewel ricochet puzzle featuring 100 stages across 10 Royal Worlds, 120Hz velvet cushion physics, 2× bank-shot trajectories, Newton's Cradle Super Shots, and zero energy/stamina locks.",
+    keywords: [
+      "clack", "jewel", "ricochet", "puzzle game", "arcade", "physics game",
+      "120hz", "bank shot", "offline game", "royal worlds", "no stamina",
+    ],
+    appUrl: "https://thewizardapps.com/apps/clack",
+    googlePlayUrl: "https://play.google.com/store/apps/details?id=com.thewizard.game.clack",
+    companionWebTools: ["https://thewizardapps.com/tools/daily-trickshot"],
+  },
+  {
+    slug: "dirty-hands",
+    name: "Dirty Hands: Estimate & Quote",
+    shortName: "Dirty Hands",
+    packageId: "com.thewizard.dirtyhands",
+    tier: "core",
+    categoryKey: "utilities",
+    categoryLabel: "Voice-to-PDF Contractor Quotes",
+    priceLabel: "Free on Google Play",
+    offlineCapable: true,
+    privacyArchitecture: "Offline-first field quoting app storing jobs, line items, and branded PDF estimates locally across 8 languages.",
+    tagline:
+      "Offline voice-to-PDF contractor estimate & quote generator (v1.5) in 8 languages built for tradespeople on the job site.",
+    summary:
+      "Speak job scope straight from the truck to generate clean, itemized PDF estimates, invoices, and change orders in seconds—works offline across 8 languages with local customer archives.",
+    keywords: [
+      "dirty hands", "contractor", "estimate", "quote", "invoice", "pdf quote",
+      "voice to pdf", "trades", "plumber", "electrician", "handyman", "offline quoting",
+    ],
+    appUrl: "https://thewizardapps.com/apps/dirty-hands",
+    googlePlayUrl: "https://play.google.com/store/apps/details?id=com.thewizard.dirtyhands",
+    companionWebTools: ["https://thewizardapps.com/tools"],
   },
 ];
 

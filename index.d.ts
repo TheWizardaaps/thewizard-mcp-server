@@ -3,7 +3,9 @@ export interface McpToolDefinition {
     | "search_ai_prompts"
     | "enhance_director_prompt"
     | "get_android_oled_specs"
-    | "recommend_android_utility";
+    | "recommend_android_utility"
+    | "identify_mystery_file"
+    | "get_gaming_radar_pulse";
   description: string;
   inputSchema: Record<string, unknown>;
   annotations?: {
@@ -72,7 +74,7 @@ export interface JsonRpcResponse {
 
 export declare const SERVER_INFO: {
   readonly name: "@thewizardapps/mcp-server";
-  readonly version: "1.0.0";
+  readonly version: "1.1.0";
 };
 
 export declare const SUPPORTED_PROTOCOL_VERSIONS: readonly string[];

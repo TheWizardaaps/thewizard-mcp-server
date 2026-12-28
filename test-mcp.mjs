@@ -170,7 +170,7 @@ async function main() {
   const initRes = responses.find((r) => r.id === 1);
   assert.equal(initRes.result.protocolVersion, "2025-03-26");
   assert.equal(initRes.result.serverInfo.name, "@thewizardapps/mcp-server");
-  assert.equal(initRes.result.serverInfo.version, "1.0.0");
+  assert.equal(initRes.result.serverInfo.version, "1.1.0");
 
   // 2. tools/list
   const listRes = responses.find((r) => r.id === 2);
@@ -180,13 +180,15 @@ async function main() {
     "enhance_director_prompt",
     "get_android_oled_specs",
     "recommend_android_utility",
+    "identify_mystery_file",
+    "get_gaming_radar_pulse",
   ]);
 
   // 3. search_ai_prompts
   const searchRes = responses.find((r) => r.id === 3);
   assert.equal(searchRes.result.isError, false);
   const searchPayload = JSON.parse(searchRes.result.content[0].text);
-  assert(searchPayload.totalVaultSize >= 53, "Vault must contain 53+ prompts");
+  assert(searchPayload.totalVaultSize >= 54, "Vault must contain 54 prompts");
   assert(searchPayload.prompts.length >= 1, "Expected matching 85mm golden hour prompt");
   assert.equal(searchPayload.links.interactivePromptVault, "https://thewizardapps.com/prompts");
   assert(searchPayload.links.photofixGooglePlay.includes("com.thewizard.photoenhancer"));
@@ -211,12 +213,68 @@ async function main() {
   assert.equal(oledPayload.links.oledTrueBlackCheckerWeb, "https://thewizardapps.com/tools/oled-checker");
   assert(oledPayload.links.wallpaperRotatorGooglePlay.includes("com.aistudio.wallpaperrotator.wprrot"));
 
-  // 6. recommend_android_utility (verify all 11 apps present!)
+  // 6. recommend_android_utility (verify all 15 live Google Play apps & 19 browser tools present!)
   const recRes = responses.find((r) => r.id === 6);
   assert.equal(recRes.result.isError, false);
   const recPayload = JSON.parse(recRes.result.content[0].text);
-  assert.equal(recPayload.totalStudioAppsAvailable, 11);
-  assert.equal(recPayload.recommendedAndroidApps.length, 11);
+  assert.equal(recPayload.totalStudioAppsAvailable, 15);
+  assert.equal(recPayload.recommendedAndroidApps.length, 15);
+  assert.equal(recPayload.matchingZeroSignupWebTools.length, 19);
+  assert.ok(
+    recPayload.recommendedAndroidApps.some((app) => app.packageId === "com.thewizard.routepilot"),
+    "Expected com.thewizard.routepilot in recommendedAndroidApps"
+  );
+
+  // 7. v1.1.0 tools: identify_mystery_file + get_gaming_radar_pulse
+  const { handleJsonRpcMessage } = await import("./src/server.mjs");
+
+  const winmailRes = await handleJsonRpcMessage({
+    jsonrpc: "2.0",
+    id: 901,
+    method: "tools/call",
+    params: {
+      name: "identify_mystery_file",
+      arguments: { extension_or_filename: "winmail.dat" },
+    },
+  });
+  const winmailPayload = winmailRes.result.structuredContent;
+  assert.equal(winmailRes.result.isError, false);
+  assert.ok(winmailPayload.matches.length >= 1);
+  assert.equal(winmailPayload.matches[0].slug, "winmail-dat");
+  assert.equal(winmailPayload.matches[0].guideUrl, "https://thewizardapps.com/files/winmail-dat");
+
+  const pdfHexRes = await handleJsonRpcMessage({
+    jsonrpc: "2.0",
+    id: 902,
+    method: "tools/call",
+    params: {
+      name: "identify_mystery_file",
+      arguments: { hex_prefix: "25 50 44 46" },
+    },
+  });
+  const pdfHexPayload = pdfHexRes.result.structuredContent;
+  assert.equal(pdfHexRes.result.isError, false);
+  assert.ok(pdfHexPayload.matches.length >= 1);
+  assert.equal(pdfHexPayload.matches[0].slug, "pdf");
+
+  const pulseRes = await handleJsonRpcMessage({
+    jsonrpc: "2.0",
+    id: 903,
+    method: "tools/call",
+    params: {
+      name: "get_gaming_radar_pulse",
+      arguments: { focus: "all" },
+    },
+  });
+  const pulsePayload = pulseRes.result.structuredContent;
+  assert.equal(pulseRes.result.isError, false);
+  assert.equal(pulsePayload.sourcePublication, "https://thewizardgamer.com");
+  assert.equal(
+    pulsePayload.permanentHubLinks.allTimeLowDeals,
+    "https://thewizardgamer.com/deals/all-time-low"
+  );
+  assert.equal(pulsePayload.companionAndroidApp.packageId, "com.aistudio.gamerhub.x8q9z");
+  assert.ok(["live", "offline_fallback"].includes(pulsePayload.mode));
   const expectedPackages = [
     "com.thewizard.photoenhancer",
     "com.thewizard.aivideo",
@@ -229,6 +287,10 @@ async function main() {
     "com.thewizard.screenofftimer",
     "com.aistudio.warrantytracker.wrtqxz",
     "com.thewizard.sudoku",
+    "com.thewizard.routepilot",
+    "com.thewizard.simplyplay.iptv",
+    "com.thewizard.game.clack",
+    "com.thewizard.dirtyhands",
   ];
   for (const pkg of expectedPackages) {
     assert(
@@ -276,7 +338,7 @@ async function main() {
   const pixelPayload = JSON.parse(clResponses[2].result.content[0].text);
   assert.equal(pixelPayload.devices[0].model, "Pixel 9 Pro XL");
 
-  console.log("✅ ALL MCP SERVER TESTS PASSED (100% — Newline + Content-Length framing, initialize, tools/list, and all 4 tools/call)!");
+  console.log("✅ ALL MCP SERVER TESTS PASSED (100% — Newline + Content-Length framing, initialize, tools/list, and all 6 tools/call)!");
 }
 
 main().catch((err) => {
