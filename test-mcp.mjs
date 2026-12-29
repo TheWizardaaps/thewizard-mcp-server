@@ -170,7 +170,7 @@ async function main() {
   const initRes = responses.find((r) => r.id === 1);
   assert.equal(initRes.result.protocolVersion, "2025-03-26");
   assert.equal(initRes.result.serverInfo.name, "@thewizardapps/mcp-server");
-  assert.equal(initRes.result.serverInfo.version, "1.1.0");
+  assert.equal(initRes.result.serverInfo.version, "1.2.0");
 
   // 2. tools/list
   const listRes = responses.find((r) => r.id === 2);
@@ -213,16 +213,30 @@ async function main() {
   assert.equal(oledPayload.links.oledTrueBlackCheckerWeb, "https://thewizardapps.com/tools/oled-checker");
   assert(oledPayload.links.wallpaperRotatorGooglePlay.includes("com.aistudio.wallpaperrotator.wprrot"));
 
-  // 6. recommend_android_utility (verify all 15 live Google Play apps & 19 browser tools present!)
+  // 6. recommend_android_utility (verify all 18 studio apps & 19 browser tools present!)
   const recRes = responses.find((r) => r.id === 6);
   assert.equal(recRes.result.isError, false);
   const recPayload = JSON.parse(recRes.result.content[0].text);
-  assert.equal(recPayload.totalStudioAppsAvailable, 15);
-  assert.equal(recPayload.recommendedAndroidApps.length, 15);
+  assert.equal(recPayload.totalStudioAppsAvailable, 18);
+  assert.equal(recPayload.recommendedAndroidApps.length, 18);
   assert.equal(recPayload.matchingZeroSignupWebTools.length, 19);
   assert.ok(
     recPayload.recommendedAndroidApps.some((app) => app.packageId === "com.thewizard.routepilot"),
     "Expected com.thewizard.routepilot in recommendedAndroidApps"
+  );
+  assert.ok(
+    recPayload.recommendedAndroidApps.some(
+      (app) => app.packageId === "com.aistudio.gamerhub.x8q9z" && app.name === "TheWizard Gamer: Deals & Hub"
+    ),
+    "Expected TheWizard Gamer: Deals & Hub in recommendedAndroidApps"
+  );
+  assert.ok(
+    recPayload.recommendedAndroidApps.some((app) => app.packageId === "com.thewizard.elioAi"),
+    "Expected com.thewizard.elioAi in recommendedAndroidApps"
+  );
+  assert.ok(
+    recPayload.recommendedAndroidApps.some((app) => app.packageId === "com.thewizard.game.overkillbrigade"),
+    "Expected com.thewizard.game.overkillbrigade in recommendedAndroidApps"
   );
 
   // 7. v1.1.0 tools: identify_mystery_file + get_gaming_radar_pulse
@@ -291,6 +305,9 @@ async function main() {
     "com.thewizard.simplyplay.iptv",
     "com.thewizard.game.clack",
     "com.thewizard.dirtyhands",
+    "com.thewizard.elioAi",
+    "com.thewizard.game.overkillbrigade",
+    "com.thewizard.game.boomblocks",
   ];
   for (const pkg of expectedPackages) {
     assert(

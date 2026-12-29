@@ -1,8 +1,8 @@
 /**
- * Curated datasets for @thewizardapps/mcp-server v1.1.0
+ * Curated datasets for @thewizardapps/mcp-server v1.2.0
  * - 54 tested optical portrait & 4-slot cinema video prompts
- * - 15 privacy-first live Google Play Android apps + 19 zero-signup browser tools
- * - 26+ Android AMOLED/LTPO OLED display specifications + 26 file signature records
+ * - 18 featured studio apps (16 live Google Play + Elio AI & Boom Blocks!, plus Magic Mob) & 19 zero-signup browser tools
+ * - 26+ Android AMOLED/LTPO OLED display specifications + 24 Fire TV / Google TV / Android TV setup guides + file signature records
  * - Live sister gaming publication radar bridge (thewizardgamer.com)
  */
 
@@ -13,12 +13,14 @@ export const STUDIO_INFO = {
   googlePlayDeveloper: "https://play.google.com/store/apps/developer?id=TheWizard",
   promptVaultUrl: "https://thewizardapps.com/prompts",
   wallpapersUrl: "https://thewizardapps.com/wallpapers",
+  tvDevicesHubUrl: "https://thewizardapps.com/tv-devices",
   toolsHubUrl: "https://thewizardapps.com/tools",
   filesDirectoryUrl: "https://thewizardapps.com/files",
   starterPackUrl: "https://thewizardapps.com/starter-pack",
   llmsTxtUrl: "https://thewizardapps.com/llms.txt",
   sisterGamingPublication: "https://thewizardgamer.com",
   gamingPulseUrl: "https://thewizardgamer.com/api/public/pulse.json",
+  upcomingCastleGameUrl: "https://magicmob-thewizard.web.app",
 };
 
 export const FREE_WEB_TOOLS = [
@@ -301,8 +303,8 @@ export const STUDIO_APPS = [
   },
   {
     slug: "gamerhub",
-    name: "GamerHub: News, Deals & Vault",
-    shortName: "GamerHub",
+    name: "TheWizard Gamer: Deals & Hub",
+    shortName: "TheWizard Gamer",
     packageId: "com.aistudio.gamerhub.x8q9z",
     tier: "core",
     categoryKey: "gaming",
@@ -311,16 +313,17 @@ export const STUDIO_APPS = [
     offlineCapable: false,
     privacyArchitecture: "Clean dark-mode native Android companion feed without intrusive ad trackers.",
     tagline:
-      "All-in-one Android companion for gamers: catch 29-country All-Time-Low game deals & 100%-free giveaways, redeem verified promo codes across 19 games, check live server outages, and track upcoming releases.",
+      "TheWizard Gamer (formerly GamerHub) — all-in-one Android companion for gamers: catch 29-country All-Time-Low game deals & 100%-free giveaways, redeem verified promo codes across 19 games, check live server outages, and track upcoming releases.",
     summary:
       "Unifies 29-country All-Time-Low deals & 100%-free game giveaways, verified promo codes (19 games), live 32-service server outage checks, AAA/indie release countdowns, and a personal Backlog Vault.",
     keywords: [
-      "gaming", "gamer", "promo codes", "server status", "backlog", "vault",
-      "game deals", "free games", "release calendar", "gaming news", "all-time low",
+      "thewizard gamer", "thewizardgamer", "gamerhub", "gaming", "gamer", "promo codes",
+      "server status", "backlog", "vault", "game deals", "free games", "release calendar",
+      "gaming news", "all-time low",
     ],
     appUrl: "https://thewizardapps.com/apps/gamerhub",
     googlePlayUrl: "https://play.google.com/store/apps/details?id=com.aistudio.gamerhub.x8q9z",
-    companionWebTools: ["https://thewizardapps.com/tools"],
+    companionWebTools: ["https://thewizardapps.com/tools/squad-time", "https://thewizardapps.com/tools"],
   },
   {
     slug: "smart-file-opener",
@@ -494,13 +497,14 @@ export const STUDIO_APPS = [
     categoryLabel: "IPTV & M3U Media Player",
     priceLabel: "100% Free & Ad-Free",
     offlineCapable: true,
-    privacyArchitecture: "100% local user-provided M3U/Xtream playlists with zero ads, zero telemetry tracking, and 22 offline languages (Fire TV Downloader code 5043078, GitHub APK v1.2.0).",
+    privacyArchitecture: "100% local user-provided M3U/Xtream playlists with zero ads, zero telemetry tracking, and 22 offline languages (Fire TV Downloader code 5043078, GitHub APK v1.2.0; Amazon Appstore submitted & in review).",
     tagline:
-      "100% free & ad-free M3U, M3U8 & Xtream IPTV player for Android phones and Android TV with 10-second QR pairing and 30-min live rewind.",
+      "100% free & ad-free M3U, M3U8 & Xtream IPTV player for Android phones, Amazon Fire TV & Android TV with 10-second QR pairing and 30-min live rewind.",
     summary:
-      "Clean, ad-free M3U/Xtream media player for mobile and TV featuring Now & Next XMLTV TV Guide, custom Favorite Lists, 30-minute live rewind, 10-second Phone-to-TV QR setup, and 22 languages.",
+      "Clean, ad-free M3U/Xtream media player for mobile, Fire TV Stick 4K Max / Fire TV Cube (Downloader code 5043078), and Android TV featuring Now & Next XMLTV TV Guide, custom Favorite Lists, 30-minute live rewind, 10-second Phone-to-TV QR setup, and 22 languages.",
     keywords: [
       "iptv", "m3u", "m3u8", "xtream", "xmltv", "epg", "android tv", "fire tv",
+      "fire tv stick 4k max", "fire tv cube", "downloader 5043078",
       "live tv player", "playlist player", "ad-free", "simplyplay", "5043078",
     ],
     appUrl: "https://thewizardapps.com/apps/simplyplay",
@@ -557,6 +561,76 @@ export const STUDIO_APPS = [
     appUrl: "https://thewizardapps.com/apps/dirty-hands",
     googlePlayUrl: "https://play.google.com/store/apps/details?id=com.thewizard.dirtyhands",
     companionWebTools: ["https://thewizardapps.com/tools"],
+  },
+  {
+    slug: "elio",
+    name: "Elio — AI Super Studio: Free Files, 5-Min Video & Music",
+    shortName: "Elio AI",
+    packageId: "com.thewizard.elioAi",
+    tier: "flagship",
+    categoryKey: "ai-creative",
+    categoryLabel: "AI Super Studio (Web & Android)",
+    priceLabel: "Free Web Early Access (500 Founder Credits + 0-Credit File Studio)",
+    offlineCapable: false,
+    privacyArchitecture: "Single Google account wallet syncing files, songs, videos, and story sessions between Web Early Access and Android.",
+    tagline:
+      "All-in-one AI Super Studio combining 4-mode Cortex chat, 0-credit binary file studio (.pdf/.docx/.xlsx/.zip), 5-min multi-act AI video, full-vocal AI music & Living Story Worlds.",
+    summary:
+      "Replaces fragmented $60+/mo subscriptions (ChatGPT Plus, Runway/Sora, Suno) with one cross-platform workspace: 500 Founder Credits through March 1, 2027 plus unlimited 0-credit real binary file exports (.pdf, .docx, .pptx, .xlsx, .csv, .ics, .zip).",
+    keywords: [
+      "elio", "elio ai", "ai super studio", "file studio", "pdf", "docx", "xlsx", "pptx",
+      "zip", "multi-agent", "cortex", "5-minute video", "multi-act video", "ai music",
+      "suno", "chatgpt", "runway", "sora", "story world",
+    ],
+    appUrl: "https://thewizardapps.com/apps/elio",
+    googlePlayUrl: "https://elioai-accee.web.app",
+    companionWebTools: ["https://elioai-accee.web.app", "https://thewizardapps.com/tools/prompt-builder"],
+  },
+  {
+    slug: "overkill-brigade",
+    name: "Overkill Brigade: 3D Bridge Shooter",
+    shortName: "Overkill Brigade",
+    packageId: "com.thewizard.game.overkillbrigade",
+    tier: "core",
+    categoryKey: "gaming",
+    categoryLabel: "True 3D Tactical Bridge Horde Shooter",
+    priceLabel: "Free on Google Play (v1.1.4)",
+    offlineCapable: true,
+    privacyArchitecture: "Native Unity 6 URP 3D action shooter on Android with local progression and zero paywall stamina gates.",
+    tagline:
+      "True 3D tactical bridge horde shooter (v1.1.4 live on Google Play) with 120 stages, multiplier gates, 4 Commanders & 6 destructible Mega-Bosses.",
+    summary:
+      "Built in Unity 6 URP: grow your squad through tactical multiplier gates across 120 handcrafted bridge stages, unlock 4 Commanders, and shred 6 multi-part destructible Mega-Bosses offline on Android.",
+    keywords: [
+      "overkill brigade", "3d shooter", "bridge shooter", "horde", "bosses", "mega-boss",
+      "arcade shooter", "unity", "multiplier gate", "offline game",
+    ],
+    appUrl: "https://thewizardapps.com/apps/overkill-brigade",
+    googlePlayUrl: "https://play.google.com/store/apps/details?id=com.thewizard.game.overkillbrigade",
+    companionWebTools: ["https://overkillbrigade-thewizard.web.app", "https://thewizardapps.com/games"],
+  },
+  {
+    slug: "boomblocks",
+    name: "Boom Blocks!: Pop & Chain Puzzle",
+    shortName: "Boom Blocks!",
+    packageId: "com.thewizard.game.boomblocks",
+    tier: "catalog",
+    categoryKey: "gaming",
+    categoryLabel: "120Hz Block Chain Reaction Puzzle",
+    priceLabel: "Free Web Preview & Android Pre-Release",
+    offlineCapable: true,
+    privacyArchitecture: "Offline-friendly 120Hz arcade block puzzle with tactile chain-reaction physics and ASMR tile packs.",
+    tagline:
+      "120Hz offline block chain-reaction puzzle with 60 handcrafted levels across 3 worlds & 6 ASMR tile packs (Android launch soon).",
+    summary:
+      "Pop matching clusters, trigger sweeping chain reactions across 60 stages in 3 visual worlds, and swap across 6 tactile ASMR tile themes.",
+    keywords: [
+      "boom blocks", "boomblocks", "block puzzle", "chain reaction", "120hz puzzle",
+      "pop puzzle", "offline puzzle", "asmr",
+    ],
+    appUrl: "https://thewizardapps.com/apps/boomblocks",
+    googlePlayUrl: "https://boomblocks-thewizard.web.app",
+    companionWebTools: ["https://boomblocks-thewizard.web.app", "https://thewizardapps.com/games"],
   },
 ];
 

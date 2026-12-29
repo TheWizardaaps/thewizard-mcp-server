@@ -9,7 +9,7 @@ import {
 
 export const SERVER_INFO = {
   name: "@thewizardapps/mcp-server",
-  version: "1.1.0",
+  version: "1.2.0",
 };
 
 export const SUPPORTED_PROTOCOL_VERSIONS = [
@@ -158,7 +158,7 @@ export const TOOLS = [
   {
     name: "recommend_android_utility",
     description:
-      "Recommends privacy-first Android utilities and free zero-signup web tools across all 15 live Google Play TheWizard apps (PhotoFix, VibeAI, Wallpaper Rotator, QR Magic, GamerHub, Smart File Opener, EarSafe Guard, Midnight Dump, Screen Off Timer, Warranty Tracker, Sudoku Classic, RoutePilot, SimplyPlay, Clack!, Dirty Hands) and 19 client-side browser tools.",
+      "Recommends privacy-first Android utilities and free zero-signup web tools across all 18 TheWizard studio apps (16 live Google Play: PhotoFix, VibeAI, Wallpaper Rotator, QR Magic, TheWizard Gamer [formerly GamerHub], Smart File Opener, EarSafe Guard, Midnight Dump, Screen Off Timer, Warranty Tracker, Sudoku Classic, RoutePilot, SimplyPlay, Clack!, Dirty Hands, Overkill Brigade — plus Elio AI Web Early Access & Boom Blocks!) and 19 client-side browser tools.",
     inputSchema: {
       type: "object",
       properties: {
@@ -219,7 +219,7 @@ export const TOOLS = [
   {
     name: "get_gaming_radar_pulse",
     description:
-      "Fetch live trending PC/console dossiers and verified all-time-low game deals from TheWizard Studio's sister gaming publication (https://thewizardgamer.com/api/public/pulse.json), with structured offline fallback links to /hub, /deals/all-time-low, /codes, and /status plus GamerHub for Android.",
+      "Fetch live trending PC/console dossiers and verified all-time-low game deals from TheWizard Studio's sister gaming publication (https://thewizardgamer.com/api/public/pulse.json), with structured offline fallback links to /hub, /deals/all-time-low, /codes, and /status plus TheWizard Gamer: Deals & Hub for Android.",
     inputSchema: {
       type: "object",
       properties: {
@@ -824,7 +824,7 @@ export async function handleJsonRpcMessage(msg) {
             },
             serverInfo: SERVER_INFO,
             instructions:
-              "Use @thewizardapps/mcp-server to search 54 optical AI portrait & 4-slot video prompts, upgrade raw scene ideas into camera-directed prompts, look up Android AMOLED/OLED safe zones, recommend 15 live Google Play Android apps (+ pre-release studios) & 19 browser utilities, identify unknown magic-byte file extensions (105 formats), and fetch live TheWizardGamer radar pulses (29-country deals).",
+              "Use @thewizardapps/mcp-server to search 54 optical AI portrait & 4-slot video prompts, upgrade raw scene ideas into camera-directed prompts, look up Android AMOLED/OLED safe zones, recommend 18 TheWizard studio apps (16 live Google Play + Elio AI & Boom Blocks!, plus Magic Mob) & 19 browser utilities (including 24 Fire TV / Google TV / Android TV setup guides), identify unknown magic-byte file extensions (105 formats), and fetch live TheWizardGamer radar pulses (29-country deals).",
           },
         };
       }
